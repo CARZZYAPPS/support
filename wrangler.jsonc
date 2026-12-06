@@ -1,0 +1,16 @@
+// Cloudflare Worker that serves support.carzzyapps.com. GitHub Actions builds
+// the site with Jekyll into _site/ and deploys it with `wrangler deploy`
+// (.github/workflows/deploy-cloudflare.yml).
+{
+  "name": "carzzyapps-support",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./_site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "support.carzzyapps.com", "custom_domain": true }
+  ]
+}

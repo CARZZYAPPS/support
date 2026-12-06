@@ -1,0 +1,14 @@
+# Jekyll settings. GitHub Actions builds the site
+# (.github/workflows/deploy-cloudflare.yml) and deploys _site/ to Cloudflare.
+# _includes/ (navbar and footer) is copied from the main site's repo at build
+# time by scripts/fetch-includes.sh; it isn't committed here.
+exclude:
+  - README.md
+  - CLAUDE.md
+  - CNAME
+  - Gemfile
+  - Gemfile.lock
+  - wrangler.jsonc
+  - scripts
+  - node_modules
+  - vendor
