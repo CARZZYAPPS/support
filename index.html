@@ -261,6 +261,11 @@ layout: null
 
     .faq-item b { color: var(--text-main); }
 
+    /* While searching, show only the matching answers. */
+    body.searching [data-hide-on-search] { display: none; }
+    body.searching .faq-section { margin-top: 0; }
+    body.searching .faq-section:not([hidden]) ~ .faq-section { margin-top: 56px; }
+
     .no-results {
       display: none;
       padding: 28px;
@@ -333,7 +338,7 @@ layout: null
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
       <input type="search" id="faq-search" placeholder="Search for answers, e.g. &quot;score missing&quot;" aria-label="Search support answers" autocomplete="off" />
     </div>
-    <nav class="topics" aria-label="Support topics">
+    <nav class="topics" aria-label="Support topics" data-hide-on-search>
       <a href="#getting-started">Getting started</a>
       <a href="#games-apps">Games &amp; apps</a>
       <a href="#leaderboards">Leaderboards</a>
@@ -343,7 +348,7 @@ layout: null
   </header>
 
   <main class="page">
-    <section id="contact" class="section" aria-labelledby="contact-heading">
+    <section id="contact" class="section" aria-labelledby="contact-heading" data-hide-on-search>
       <div class="section-heading"><h2 id="contact-heading">Contact support</h2><p>We're happy to help.</p></div>
       <div class="contact-grid">
         <a class="card" href="https://www.carzzyapps.com/contact-us/">
@@ -370,7 +375,7 @@ layout: null
       </div>
     </section>
 
-    <section class="section" aria-labelledby="explore-heading">
+    <section class="section" aria-labelledby="explore-heading" data-hide-on-search>
       <div class="section-heading"><h2 id="explore-heading">Explore Carzzy Apps</h2><p>Jump to what you need.</p></div>
       <div class="explore-grid">
         <a class="card" href="https://www.carzzyapps.com/">
@@ -436,9 +441,9 @@ layout: null
       </div>
     </section>
 
-    <p class="no-results" id="no-results" role="status">No answers match your search. Try different words, or <a href="#contact">contact support</a>.</p>
+    <p class="no-results" id="no-results" role="status">No answers match your search. Try different words, or <a href="https://www.carzzyapps.com/contact-us/">contact us</a>.</p>
 
-    <aside class="help-banner" aria-labelledby="help-heading">
+    <aside class="help-banner" aria-labelledby="help-heading" data-hide-on-search>
       <div>
         <h2 id="help-heading">Still stuck?</h2>
         <p>Tell us what happened. A clear description and a screenshot make it much easier to help.</p>
@@ -467,6 +472,7 @@ layout: null
           section.hidden = shown === 0;
           total += shown;
         });
+        document.body.classList.toggle('searching', words.length > 0);
         empty.style.display = total === 0 ? 'block' : 'none';
       });
     })();
